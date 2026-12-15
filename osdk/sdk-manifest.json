@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-701-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7010",
+  "ontologySha256": "1649e644d089deef6fe9451d0a6652e3839957452f58711fd4cd711af75afa7a",
+  "ontologyMetadataSha256": "b9843e79503da5a6e528102d82df2ecda9191fb5457f07e627014096d56508c7",
+  "sdkTreeSha256": "e4032de1915cc509c5e2dd1ca5c57fd77898961c440e79e638b4166bb0a0776e",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8d4d3918394023782faffbab04994bdf2bb05e78829271440cc381d270ab569a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7382d49d1e1e5969db9570e6148c3df0c6c6aca60ffdf06d655451fba3442671"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f4eec98009e455ceb3df1adeea2a8924e875d9f935ca6c5e9742bd679213f535"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "ef611099fe874750e63ef8635f786389b9a3da31b6d7db722c1f76fbeafe0416"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeGroupBudgetAllocation.ts",
+      "sha256": "3b0dc07b668796da5f535493f541d41685a6abbb9f562d49c41963a2b014f634"
+    },
+    {
+      "path": "sdk/ontology/actions/issueGovernanceOversight.ts",
+      "sha256": "8369ad0f1461810f2d1adfb072091039723187cc7e5bb378a6c1ccb559a5e2b7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerUnitIntake.ts",
+      "sha256": "3f832bc4f8326fefa218748a38f4ea43bfda677be447cab75323467eab572626"
+    },
+    {
+      "path": "sdk/ontology/actions/runTransferPricingAssessment.ts",
+      "sha256": "9644e636f7c4b7ee43ef12f64082900d47d21d910446cce3cc3dbefdc8f5f95b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "13635a4c62ce618d3b8033ca0091e2c2348d23d2f675b2e0baf95ec4082f67c5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c02d8477ba79d1ec672d0d4f442aa4e5b8b2471076ecc58b5d47788609a4bb90"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "7ef8df14f68c91a0a912700a144eb5e5c94acb7e1846e12ab93c5237d1a9f49f"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceOversight.ts",
+      "sha256": "f16342c477eb8436ddcbed72387b555ccfb70cbb25d966c368b3256dfbfe5458"
+    },
+    {
+      "path": "sdk/ontology/objects/GroupBudgetAllocation.ts",
+      "sha256": "870e42c554cf667694efe1ad4d6a2e1da97c7007c4386002d0773eaf1a7bea5d"
+    },
+    {
+      "path": "sdk/ontology/objects/TransferPricingAssessment.ts",
+      "sha256": "6ced7393b4264b0cb459a804e68863143c9080f4547abea3e8710546f2faeb16"
+    },
+    {
+      "path": "sdk/ontology/objects/UnitIntake.ts",
+      "sha256": "6075bec81fdef21ad3b4a2fc694f7b0770602f46c401dc9119067a052f51180f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

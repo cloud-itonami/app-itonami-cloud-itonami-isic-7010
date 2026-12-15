@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7010
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.headofficeoversight.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7010")
+  (:iri-base "https://itonami.cloud/ns/head-office-oversight#")
+
+  (class :head-office-oversight/UnitIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:head-office-oversight/DomainGovernedArtifact])
+    (:primary-key :head-office-oversight/entityId)
+    (:required [:head-office-oversight/entityId :head-office-oversight/unitCode :head-office-oversight/jurisdiction :head-office-oversight/intakeTimestamp :head-office-oversight/activeFlag :head-office-oversight/headcount])
+    (:invariant "Every GovernanceOversight must be traceable to at least one GroupBudgetAllocation via the allocationReviewedByOversight link.")
+    (:meaning "Supervises the full head-office pipeline from unit intake through budget finalization and issues binding oversight directives."))
+
+  (class :head-office-oversight/TransferPricingAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:head-office-oversight/DomainGovernedArtifact])
+    (:primary-key :head-office-oversight/entityId)
+    (:required [:head-office-oversight/entityId :head-office-oversight/assessmentCode :head-office-oversight/jurisdiction :head-office-oversight/armLengthMargin :head-office-oversight/complianceStatus :head-office-oversight/assessmentTimestamp])
+    (:invariant "A TransferPricingAssessment cannot reach complianceStatus 'compliant' unless armLengthMargin is within the jurisdiction's safe-harbor range.")
+    (:meaning "Evaluates inter-unit transactions against arm's-length standards for each jurisdiction."))
+
+  (class :head-office-oversight/GroupBudgetAllocation
+    (:extends [:kotoba/Resource])
+    (:implements [:head-office-oversight/DomainGovernedArtifact])
+    (:primary-key :head-office-oversight/entityId)
+    (:required [:head-office-oversight/entityId :head-office-oversight/fiscalPeriod :head-office-oversight/totalAllocation :head-office-oversight/policyVersion :head-office-oversight/finalizedFlag :head-office-oversight/allocationTimestamp])
+    (:invariant "GroupBudgetAllocation.finalizedFlag can only be true when all linked TransferPricingAssessment records have complianceStatus 'compliant'.")
+    (:meaning "Distributes group budget across units based on finalized transfer-pricing assessments and policy versions."))
+
+  (class :head-office-oversight/GovernanceOversight
+    (:extends [:kotoba/Resource])
+    (:implements [:head-office-oversight/DomainGovernedArtifact])
+    (:primary-key :head-office-oversight/entityId)
+    (:required [:head-office-oversight/entityId :head-office-oversight/oversightCode :head-office-oversight/directiveType :head-office-oversight/issuedTimestamp :head-office-oversight/escalationLevel :head-office-oversight/bindingFlag])
+    (:invariant "AuditLedgerEntry.entrySequence values must be strictly monotonically increasing with no gaps.")
+    (:meaning "Maintains the immutable, cryptographically verifiable audit trail for all state transitions in the head-office pipeline."))
+
+  (class :head-office-oversight/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:head-office-oversight/DomainGovernedArtifact])
+    (:primary-key :head-office-oversight/entityId)
+    (:required [:head-office-oversight/entityId :head-office-oversight/entrySequence :head-office-oversight/eventType :head-office-oversight/eventTimestamp :head-office-oversight/actorIdentity :head-office-oversight/verifiedFlag])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit trail entry recording state transitions and actions within the head-office pipeline."))
+
+  (relation :head-office-oversight/unitHasAssessment
+    (:from :head-office-oversight/UnitIntake)
+    (:to :head-office-oversight/TransferPricingAssessment)
+    (:foreign-key :head-office-oversight/entityId))
+
+  (relation :head-office-oversight/assessmentFeedsAllocation
+    (:from :head-office-oversight/TransferPricingAssessment)
+    (:to :head-office-oversight/GroupBudgetAllocation)
+    (:foreign-key :head-office-oversight/entityId))
+
+  (relation :head-office-oversight/allocationReviewedByOversight
+    (:from :head-office-oversight/GroupBudgetAllocation)
+    (:to :head-office-oversight/GovernanceOversight)
+    (:foreign-key :head-office-oversight/entityId))
+
+  (relation :head-office-oversight/oversightTriggersAudit
+    (:from :head-office-oversight/GovernanceOversight)
+    (:to :head-office-oversight/AuditLedgerEntry)
+    (:foreign-key :head-office-oversight/entityId))
+
+  (relation :head-office-oversight/unitTriggersAudit
+    (:from :head-office-oversight/UnitIntake)
+    (:to :head-office-oversight/AuditLedgerEntry)
+    (:foreign-key :head-office-oversight/entityId))
+
+  (action :head-office-oversight/register-unit-intake
+    (:target :head-office-oversight/UnitIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new unit intake record and initiates the consolidation pipeline."))
+
+  (action :head-office-oversight/run-transfer-pricing-assessment
+    (:target :head-office-oversight/TransferPricingAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the per-jurisdiction transfer-pricing regulatory assessment for a unit."))
+
+  (action :head-office-oversight/finalize-group-budget-allocation
+    (:target :head-office-oversight/GroupBudgetAllocation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Locks and finalizes the group budget allocation for the specified fiscal period."))
+
+  (action :head-office-oversight/issue-governance-oversight
+    (:target :head-office-oversight/GovernanceOversight)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a binding or advisory oversight directive from the head-office governor."))
+
+  (action :head-office-oversight/append-audit-ledger-entry
+    (:target :head-office-oversight/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the audit ledger for traceability."))
+
+)
