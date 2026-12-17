@@ -8,31 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace runTransferPricingAssessment {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    armLengthMargin: {
-      displayName: 'ArmLengthMargin';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    assessmentCode: {
-      displayName: 'AssessmentCode';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    assessmentTimestamp: {
-      displayName: 'AssessmentTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    complianceStatus: {
-      displayName: 'ComplianceStatus';
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -47,12 +41,6 @@ export namespace runTransferPricingAssessment {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -65,8 +53,32 @@ export namespace runTransferPricingAssessment {
       nullable: false;
       type: 'string';
     };
-    jurisdiction: {
-      displayName: 'Jurisdiction';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +98,32 @@ export namespace runTransferPricingAssessment {
   };
 
   /**
-   * Executes the per-jurisdiction transfer-pricing regulatory assessment for a unit.
+   * Confirm ISIC-7010 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly armLengthMargin: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly assessmentCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly assessmentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly complianceStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdiction: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace runTransferPricingAssessment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes the per-jurisdiction transfer-pricing regulatory assessment for a unit.
+     * Confirm ISIC-7010 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: runTransferPricingAssessment.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<runTransferPricingAssessment.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Executes the per-jurisdiction transfer-pricing regulatory assessment for a unit.
+ * Confirm ISIC-7010 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} armLengthMargin
- * @param {ActionParam.PrimitiveType<"string">} assessmentCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [assessmentTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} [complianceStatus]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} jurisdiction
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface runTransferPricingAssessment extends ActionDefinition<runTransferPricingAssessment.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'runTransferPricingAssessment';
-    description: 'Executes the per-jurisdiction transfer-pricing regulatory assessment for a unit.';
-    displayName: 'Run Transfer Pricing Assessment';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-7010 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      TransferPricingAssessment: {
+      Isic7010SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: runTransferPricingAssessment.ParamsDefinition;
-    rid: 'ri.action.run-transfer-pricing-assessment';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'run-transfer-pricing-assessment';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: runTransferPricingAssessment.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'runTransferPricingAssessment';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'run-transfer-pricing-assessment';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const runTransferPricingAssessment: runTransferPricingAssessment = {
-  apiName: 'runTransferPricingAssessment',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'run-transfer-pricing-assessment',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

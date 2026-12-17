@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TransferPricingAssessment } from './TransferPricingAssessment.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic7010ConceptNode } from './Isic7010ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace UnitIntake {
+export namespace Isic7010CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeFlag'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'headcount'
-    | 'intakeTimestamp'
-    | 'jurisdiction'
-    | 'unitCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessmentRecords: TransferPricingAssessment.ObjectSet;
-    readonly auditEntries: AuditLedgerEntry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic7010ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveFlag'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeFlag: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace UnitIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace UnitIntake {
     /**
      *   property status: active
      *
-     *   display name: 'Headcount'
+     *   display name: 'MappingRelation'
      */
-    readonly headcount: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Jurisdiction'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly jurisdiction: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitCode'
+     *   display name: 'TargetConceptCode'
      */
-    readonly unitCode: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace UnitIntake {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<UnitIntake, UnitIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7010CrosswalkEdge, Isic7010CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof UnitIntake.Props = keyof UnitIntake.Props,
-  > = $Osdk.Instance<UnitIntake, OPTIONS, K>;
+    K extends keyof Isic7010CrosswalkEdge.Props = keyof Isic7010CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic7010CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof UnitIntake.Props = keyof UnitIntake.Props,
+    K extends keyof Isic7010CrosswalkEdge.Props = keyof Isic7010CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface UnitIntake extends $ObjectTypeDefinition {
+export interface Isic7010CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'UnitIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7010CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: UnitIntake.ObjectSet;
-    props: UnitIntake.Props;
-    linksType: UnitIntake.Links;
-    strictProps: UnitIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'UnitIntake';
-    description: 'A registered business unit submitted for head-office consolidation and oversight.';
-    displayName: 'Unit Intake Record';
+    objectSet: Isic7010CrosswalkEdge.ObjectSet;
+    props: Isic7010CrosswalkEdge.Props;
+    linksType: Isic7010CrosswalkEdge.Links;
+    strictProps: Isic7010CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic7010CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-7010 concepts to external registries.';
+    displayName: 'ISIC-7010 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface UnitIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessmentRecords: $ObjectMetadata.Link<TransferPricingAssessment, true>;
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic7010ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveFlag'
+       *   display name: 'CanonicalTargetId'
        */
-      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface UnitIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface UnitIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Headcount'
+       *   display name: 'MappingRelation'
        */
-      headcount: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Jurisdiction'
+       *   display name: 'RepositoryAnchorId'
        */
-      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitCode'
+       *   display name: 'TargetConceptCode'
        */
-      unitCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface UnitIntake extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.UnitIntake';
+    rid: 'ri.Isic7010CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const UnitIntake = {
+export const Isic7010CrosswalkEdge = {
   type: 'object',
-  apiName: 'UnitIntake',
+  apiName: 'Isic7010CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.UnitIntake',
+    rid: 'ri.Isic7010CrosswalkEdge',
   },
-} satisfies UnitIntake & { internalDoNotUseMetadata: { rid: string } } as UnitIntake;
+} satisfies Isic7010CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic7010CrosswalkEdge;
